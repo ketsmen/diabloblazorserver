@@ -16,7 +16,8 @@ if (string.Equals(builder.Configuration["ServePublished"], bool.TrueString, Stri
         Path.Combine(contentRoot, nameof(bin), buildConfiguration, targetFramework, nameof(publish), nameof(wwwroot));
     if (Directory.Exists(webRoot))
     {
-        builder = WebApplication.CreateBuilder(new WebApplicationOptions { WebRootPath = webRoot, EnvironmentName = Environments.Production });
+        builder.Environment.WebRootPath = webRoot;
+        builder.Environment.EnvironmentName = Environments.Production;
         Console.WriteLine($"***** '{webRoot}' found => serving WebAssembly AOT compiled app.");
     }
     else
