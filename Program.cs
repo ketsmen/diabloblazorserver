@@ -17,11 +17,13 @@ if (string.Equals(builder.Configuration["ServePublished"], bool.TrueString, Stri
     if (Directory.Exists(webRoot))
     {
         builder = WebApplication.CreateBuilder(new WebApplicationOptions { WebRootPath = webRoot, EnvironmentName = Environments.Production });
-        Console.WriteLine($"***** '{webRoot}' found => serving WebAssembly AOT compiled app.");
+        WriteColoredHeader(ConsoleColor.DarkGreen);
+        Console.WriteLine($" '{webRoot}' found => serving WebAssembly AOT compiled app.");
     }
     else
     {
-        Console.WriteLine($"***** '{webRoot}' not found => not serving WebAssembly AOT compiled app.");
+        WriteColoredHeader(ConsoleColor.DarkRed);
+        Console.WriteLine($" '{webRoot}' not found => not serving WebAssembly AOT compiled app.");
     }
 }
 
@@ -45,3 +47,11 @@ app.UseRouting();
 app.MapFallbackToFile("index.html");
 
 await app.RunAsync();
+
+static void WriteColoredHeader(ConsoleColor @new)
+{
+    var old = Console.ForegroundColor;
+    Console.ForegroundColor = @new;
+    Console.Write("*****");
+    Console.ForegroundColor = old;
+}
